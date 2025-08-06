@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fake News Detector</title>
+
+  <!-- ✅ Google Font: Bebas Neue -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌈 Outer animated gradient background */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #1e3c72, #2a5298, #8e44ad, #c0392b);
+      background-size: 400% 400%;
+      animation: gradientFlow 15s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* 🟨 Inner box with light contrasting background */
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      padding: 40px 30px;
+      width: 420px;
+      text-align: center;
+    }
+
+    /* 🟪 Title: Bebas Neue + wine purple color */
+    h1 {
+      margin-bottom: 20px;
+      font-size: 36px;
+      color: #800040; /* Wine purple */
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 160px;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      resize: none;
+      margin-top: 10px;
+      background-color: #fefefe;
+      color: #222;
+      outline: none;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 114, 255, 0.4);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 22px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .result-real {
+      color: #27ae60;
+    }
+
+    .result-fake {
+      color: #e74c3c;
+    }
+
+    .result-unknown {
+      color: #f39c12;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📰 Fake News Detector</h1>
+    <textarea id="newsInput" placeholder="Paste your news text here..."></textarea>
+    <button onclick="detectFakeNews()">Detect</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function detectFakeNews() {
+      const text = document.getElementById("newsInput").value.toLowerCase();
+      const resultDiv = document.getElementById("result");
+
+      resultDiv.className = ''; // Reset class styles
+
+      if (!text.trim()) {
+        resultDiv.textContent = "⚠️ Please enter some news text!";
+        resultDiv.classList.add('result-unknown');
+        return;
+      }
+
+      const fakeKeywords = [
+        "click here", "miracle", "shocking", "won a lottery", "fake", "rumor",
+        "unbelievable", "hoax", "scandal", "viral", "conspiracy"
+      ];
+      const realKeywords = [
+        "report", "confirmed", "official", "government", "bbc", "cnn",
+        "statement", "news agency", "research", "source", "investigation"
+      ];
+
+      let fakeScore = 0;
+      let realScore = 0;
+
+      fakeKeywords.forEach(word => {
+        if (text.includes(word)) fakeScore++;
+      });
+
+      realKeywords.forEach(word => {
+        if (text.includes(word)) realScore++;
+      });
+
+      if (fakeScore > realScore) {
+        resultDiv.textContent = "🚫 This news appears to be FAKE.";
+        resultDiv.classList.add('result-fake');
+      } else if (realScore > fakeScore) {
+        resultDiv.textContent = "✅ This news appears to be REAL.";
+        resultDiv.classList.add('result-real');
+      } else {
+        resultDiv.textContent = "⚠️ Unable to determine. Please provide more context.";
+        resultDiv.classList.add('result-unknown');
+      }
+    }
+  </script>
+</body>
+</html>
